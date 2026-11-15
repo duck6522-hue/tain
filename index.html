@@ -39,7 +39,8 @@
   button.wide { width: 100%; min-height: 50px; border-radius: 16px; font-size: 16px; }
   button.text { background: none; color: var(--muted); padding: 6px 8px; }
   button.text.danger { color: var(--danger); }
-  input[type=text], input[type=date], select { background: var(--field); border: 1px solid transparent; border-radius: 14px; padding: 10px 14px; min-width: 0; width: 100%; }
+  input[type=text], input[type=date], select { background: var(--field); border: 1px solid transparent; border-radius: 14px; padding: 10px 14px; min-width: 0; width: 100%; font-size: 16px; }
+  input[type=date] { -webkit-appearance: none; appearance: none; min-height: 46px; text-align: left; }
   input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; cursor: pointer;
     border: 2px solid color-mix(in srgb, var(--gc) 55%, var(--line)); background: var(--card); }
   input[type=checkbox]:checked { border-color: transparent;
@@ -65,7 +66,7 @@
   /* 今日 */
   .quick { display: flex; flex-wrap: wrap; gap: 8px; background: var(--card); border-radius: 18px; padding: 10px; margin-bottom: 18px; }
   .quick input[type=text] { flex: 1 1 100%; }
-  .quick select { flex: 1; padding: 8px 12px; font-size: 13px; }
+  .quick select { flex: 1; padding: 8px 12px; }
   .quick button { flex: none; }
   h2.sec { font-size: 14px; font-weight: 900; margin: 20px 4px 8px; display: flex; align-items: center; gap: 8px; }
   h2.sec .n { font-size: 12px; color: var(--muted); font-weight: 700; }
@@ -116,7 +117,7 @@
   .it-text span:first-child { overflow-wrap: anywhere; min-width: 0; }
   .item.done .it-text span:first-child { text-decoration: line-through; color: var(--muted); }
   .add { margin-top: 6px; }
-  .add input[type=text] { padding: 7px 12px; font-size: 13px; }
+  .add input[type=text] { padding: 7px 12px; }
   .add button { padding: 7px 12px; font-size: 13px; flex: none; }
   .goal-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
   .empty { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 10px; padding: 0 4px; }
@@ -126,7 +127,7 @@
   .dtitle { font-size: 22px; font-weight: 900; letter-spacing: -.5px; margin: 4px 4px 10px; overflow-wrap: anywhere; }
   .actions { display: flex; gap: 8px; margin-bottom: 14px; }
   .actions button { flex: 1; background: var(--card); }
-  textarea { font: inherit; color: inherit; width: 100%; min-height: 84px; background: var(--field); border: 1px solid transparent; border-radius: 14px; padding: 10px 14px; resize: vertical; display: block; }
+  textarea { font: inherit; font-size: 16px; color: inherit; width: 100%; min-height: 84px; background: var(--field); border: 1px solid transparent; border-radius: 14px; padding: 10px 14px; resize: vertical; display: block; }
   .panel .section { margin-top: 0; }
   .week { display: flex; gap: 4px; flex-basis: 100%; }
   .week i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--gc) 45%, var(--line)); }
@@ -155,13 +156,13 @@
 
   /* 下部ナビ・追加ボタン・シート・トースト */
   .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; display: flex; justify-content: center; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .nav button { flex: 1; max-width: 150px; background: none; border-radius: 0; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+  .nav button { flex: 1; max-width: 120px; background: none; border-radius: 0; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
   .nav button.active { color: color-mix(in srgb, var(--sg1) 80%, var(--text)); }
   .nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 10;
     background: linear-gradient(135deg, var(--sg1), var(--sg2)); color: #fff; font-weight: 900; font-size: 15px; padding: 14px 20px; border-radius: 999px; box-shadow: 0 6px 16px color-mix(in srgb, var(--sg1) 35%, transparent); }
   .sheet-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 20; }
-  .sheet { width: 100%; max-width: 560px; background: var(--card); border-radius: 28px 28px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 92vh; overflow: auto; }
+  .sheet { width: 100%; max-width: 560px; background: var(--card); border-radius: 28px 28px 0 0; padding: 12px 20px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: min(92vh, 100%); overflow: auto; }
   .grab { width: 40px; height: 4px; background: var(--line); border-radius: 2px; margin: 0 auto 14px; }
   .sheet h3 { font-size: 20px; font-weight: 900; margin: 0 0 12px; }
   .stack { display: flex; flex-direction: column; gap: 10px; }
@@ -198,6 +199,12 @@
   .mems { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .mem { aspect-ratio: 3 / 4; border-radius: 18px; padding: 14px; color: #fff; text-align: left; font-weight: 400; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; overflow: hidden;
     background: linear-gradient(135deg, var(--gc), var(--gc2)); background-size: cover; background-position: center; }
+  .mem { position: relative; }
+  .mem .badge { position: absolute; top: 12px; left: 12px; background: #fff; color: color-mix(in srgb, var(--gc) 80%, #000); font-weight: 900; font-size: 11px; padding: 2px 10px; border-radius: 999px; text-shadow: none; opacity: 1; }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; }
+  .mview { width: 100%; max-height: 52vh; object-fit: cover; border-radius: 18px; display: block; }
+  .mnote { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  .log small { color: var(--muted); margin-left: 8px; }
   .mem b { font-size: 16px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
   .mem span { font-size: 12px; opacity: .92; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
 
@@ -233,6 +240,7 @@
     <div id="list"></div>
   </section>
   <section id="vDetail" hidden></section>
+  <section id="vMem" hidden></section>
   <section id="vSettings" hidden></section>
 </main>
 
@@ -242,6 +250,7 @@
   <button data-view="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>今日</button>
   <button data-view="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>目標</button>
   <button data-view="detail"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>詳細</button>
+  <button data-view="mem"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>メモリー</button>
   <button data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>設定</button>
 </nav>
 
@@ -267,6 +276,15 @@ const PALETTE = [
 const THEMES = [
   ['青→ピンク', '#2f6bff', '#ff2d8a'], ['青→紫', '#2979ff', '#aa00ff'], ['シアン→青', '#0097b2', '#2962ff'],
   ['紫→ピンク', '#8e2de2', '#ff2d95'], ['ピンク→オレンジ', '#ff2d95', '#ff7a00'], ['緑→シアン', '#00a870', '#0097b2'],
+];
+const APP_VERSION = '2026.11.15';
+// [ジャンル名, 目標, Todo, 毎日のくり返し]
+const TEMPLATES = [
+  ['健康', '体重を3kg落とす', ['今の体重を記録する', '間食のルールを決める'], ['体重をはかる', '20分歩く']],
+  ['学習', '資格試験に合格する', ['試験日を調べて申し込む', 'テキストを1冊決める'], ['30分勉強する']],
+  ['仕事', '今月の大事な仕事をやりきる', ['やることを3つに絞る', '最初の1つに着手する'], []],
+  ['趣味', '本を月に2冊読む', ['読む本を2冊決める'], ['10ページ読む']],
+  ['家族', '家族で旅行に行く', ['行き先の候補を3つ出す', '日程を決める', '宿を予約する'], []],
 ];
 const DEFAULT = {
   genres: [
@@ -307,6 +325,7 @@ function normalize(s) {
   s.goals.forEach(g => { g.milestones = g.milestones || []; g.todos = g.todos || []; g.habits = g.habits || []; });
   s.inbox = s.inbox || [];
   s.habits = s.habits || [];
+  s.memories = s.memories || [];
   s.settings = Object.assign({ theme: 'auto', preset: 0, showDone: true }, s.settings);
   return s;
 }
@@ -414,7 +433,7 @@ function summaryCard(label, big, small, pct, tiles, style) {
   return el('div', { class: 'summary', style: style || '' },
     el('div', { class: 'lab' }, label),
     el('div', { class: 'big' }, big, small ? el('small', {}, small) : null),
-    el('div', { class: 'sbar' }, el('i', { style: `width:${pct}%` })),
+    pct == null ? null : el('div', { class: 'sbar' }, el('i', { style: `width:${pct}%` })),
     el('div', { class: 'tiles' }, tiles.map(([l, v]) => el('div', { class: 'tile' }, el('span', {}, l), el('b', {}, v)))));
 }
 function toast(msg, label, fn) {
@@ -445,8 +464,9 @@ async function photoSet(key, blob) {
   catch (e) { toast('写真をこの端末に保存できませんでした'); }
 }
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-let photoKey = null;
-function pickPhoto(key) { photoKey = key; $('photoFile').click(); }
+let photoKey = null, photoCb = null;
+// cb を渡すと保存せずに画像だけ受け取る（メモリーの追加シート用）
+function pickPhoto(key, cb) { photoKey = key; photoCb = cb || null; $('photoFile').click(); }
 $('photoFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const url = URL.createObjectURL(f);
@@ -455,20 +475,20 @@ $('photoFile').onchange = async e => {
     const img = await loadImg(url), k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
     const c = el('canvas', { width: Math.round(img.naturalWidth * k), height: Math.round(img.naturalHeight * k) });
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    c.toBlob(b => b ? photoSet(photoKey, b) : toast('この画像は読み込めませんでした'), 'image/jpeg', .85);
+    c.toBlob(b => b ? (photoCb ? photoCb(b) : photoSet(photoKey, b)) : toast('この画像は読み込めませんでした'), 'image/jpeg', .85);
   } catch (err) { toast('この画像は読み込めませんでした'); }
   URL.revokeObjectURL(url);
 };
 
 // ---- 待ち受け・記念カードの画像 ----
 function fmtDate(d) { if (!d) return ''; const [y, m, da] = d.split('-'); return `${y}.${+m}.${+da}`; }
-// goal なし: ジャンルの待ち受け / 進行中の目標: 目標の待ち受け / 達成済み: 記念カード
-async function makePoster(genre, goal) {
+// mem: メモリーのカード / goal なし: ジャンルの待ち受け / 進行中の目標: 目標の待ち受け / 達成済み: 記念カード
+async function makePoster(genre, goal, mem) {
   const W = 1170, H = 2532, P = 96, IW = W - 2 * P;
   const c = el('canvas', { width: W, height: H }), x = c.getContext('2d');
-  const src = (goal && photos['goal:' + goal.id]) || photos['genre:' + genre.id];
+  const src = mem ? photos['mem:' + mem.id] : (goal && photos['goal:' + goal.id]) || photos['genre:' + genre.id];
   const goals = sortGoals(state.goals.filter(g => g.genreId === genre.id && !g.done));
-  const texts = [genre.name, ...(goal ? [goal] : goals).flatMap(g => [g.title, ...g.todos.map(i => i.title), ...g.milestones.map(i => i.title)])].join('')
+  const texts = [genre.name, mem ? mem.title + (mem.note || '') : '', ...(goal ? [goal] : goals).flatMap(g => [g.title, ...g.todos.map(i => i.title), ...g.milestones.map(i => i.title)])].join('')
     + '達成進行中の目標はありません件平均次ほかまで細かなくり返しかかった日数回Todo0123456789%./・…○';
   try { await Promise.all([700, 900].map(w => document.fonts.load(`${w} 40px "Noto Sans JP"`, texts))); } catch (e) {}
   if (src) {
@@ -493,7 +513,12 @@ async function makePoster(genre, goal) {
   const bar = (y, pct) => { ink(.28); rr(P, y, IW, 18, 9); if (pct > 0) { ink(1); rr(P, y, Math.max(18, IW * pct / 100), 18, 9); } };
   // 待ち受けの時計と重ならないよう、上 1/3 は空けておく
   let y = H * .36;
-  if (!goal) {
+  if (mem) {
+    y = H * .54;
+    font(700, 46); ink(.88); x.fillText(fit(fmtDate(mem.date) + (goal ? '・' + goal.title : ''), IW), P, y); y += 130;
+    font(900, 104); ink(1); for (const l of wrap(mem.title, IW, 3)) { x.fillText(l, P, y); y += 130; }
+    if (mem.note) { font(700, 46); ink(.9); for (const l of wrap(mem.note.replace(/\s+/g, ' '), IW, 6)) { x.fillText(l, P, y); y += 72; } }
+  } else if (!goal) {
     font(900, 150); ink(1); x.fillText(fit(genre.name, IW), P, y); y += 84;
     const avg = goals.length ? Math.round(goals.map(progress).reduce((a, b) => a + b, 0) / goals.length) : 0;
     font(700, 46); ink(.88); x.fillText(goals.length ? `進行中 ${goals.length}件・平均 ${avg}%` : '進行中の目標はありません', P, y); y += 150;
@@ -531,18 +556,21 @@ async function makePoster(genre, goal) {
   return c;
 }
 let closePoster = () => {};
-async function showPoster({ goalId, genreId }) {
-  const goal = state.goals.find(g => g.id === goalId), genre = goal ? genreOf(goal) : state.genres.find(g => g.id === genreId);
+async function showPoster({ goalId, genreId, memId }) {
+  const mem = state.memories.find(m => m.id === memId);
+  const goal = state.goals.find(g => g.id === (mem ? mem.goalId : goalId));
+  const th = THEMES[state.settings.preset] || THEMES[0];
+  const genre = (goal && genreOf(goal)) || state.genres.find(g => g.id === genreId) || (mem ? { id: '', name: '', color: th[1], color2: th[2] } : null);
   if (!genre) return;
-  let c; try { c = await makePoster(genre, goal); } catch (e) { toast('画像を作れませんでした'); return; }
+  let c; try { c = await makePoster(genre, goal, mem); } catch (e) { toast('画像を作れませんでした'); return; }
   c.toBlob(blob => {
-    const url = URL.createObjectURL(blob), name = `${(goal ? goal.title : genre.name).replace(/[\\/:*?"<>|\s]+/g, '_')}-${today()}.png`;
+    const url = URL.createObjectURL(blob), name = `${(mem ? mem.title : goal ? goal.title : genre.name).replace(/[\\/:*?"<>|\s]+/g, '_')}-${today()}.png`;
     const file = new File([blob], name, { type: 'image/png' });
     const saveIt = () => { if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(() => {}); else el('a', { href: url, download: name }).click(); };
     closePoster = () => { $('poster').hidden = true; URL.revokeObjectURL(url); closePoster = () => {}; };
     $('poster').replaceChildren(
       el('img', { src: url, alt: goal ? goal.title : genre.name }),
-      el('p', {}, goal && goal.done ? '画像を長押しすると、写真に保存できます。' : '画像を長押しすると、写真に保存できます。時計と重ならないよう、上を空けてあります。'),
+      el('p', {}, mem || (goal && goal.done) ? '画像を長押しすると、写真に保存できます。' : '画像を長押しすると、写真に保存できます。時計と重ならないよう、上を空けてあります。'),
       el('div', { class: 'row' }, el('button', { onclick: saveIt }, '保存・共有'), el('button', { class: 'sub', onclick: () => closePoster() }, '閉じる')));
     $('poster').hidden = false;
   }, 'image/png');
@@ -633,7 +661,8 @@ function renderToday() {
   if (!state.goals.length && !state.inbox.length && !state.habits.length) {
     out.push(el('div', { class: 'hint' }, el('b', {}, 'はじめかた'),
       el('ol', {}, el('li', {}, '「目標」タブで、ジャンルごとに目標を作る'), el('li', {}, '目標の中に、細かな目標やTodoを足す'), el('li', {}, '☆を押すと、ここ「今日」に並ぶ')),
-      el('button', { class: 'primary', onclick: () => { view = 'goals'; render(); openGoalSheet(); } }, '最初の目標を作る')));
+      el('button', { class: 'primary', onclick: () => { view = 'goals'; render(); openGoalSheet(); } }, '最初の目標を作る'),
+      el('div', { class: 'meta', style: 'margin:16px 0 8px' }, 'または、例から1タップで作る（あとで自由に変えられます）'), templateChips()));
   }
   if (overdue.length) out.push(sec('期限切れ', overdue.length, 'over'), ...overdue.map(taskRow));
   if (todo.length) out.push(sec('今日やる', todo.length), ...todo.map(taskRow));
@@ -716,8 +745,7 @@ window.addEventListener('popstate', onRoute);
 function stat(label, value) { return el('div', { class: 'stat' }, el('b', {}, value), el('span', {}, label)); }
 
 function renderGoals(focus) {
-  const doneGoals = state.goals.filter(g => g.done && genreOf(g)).sort((a, b) => (a.doneAt || '') < (b.doneAt || '') ? 1 : -1);
-  const cur = focus ? focus.id : (state.genres.some(g => g.id === filter) || (filter === 'done' && doneGoals.length) ? filter : 'all');
+  const cur = focus ? focus.id : (state.genres.some(g => g.id === filter) ? filter : 'all');
   const showDone = state.settings.showDone;
   const sg = cur === 'all' ? null : state.genres.find(g => g.id === cur);
   const sGoals = state.goals.filter(x => genreOf(x) && (cur === 'all' || x.genreId === cur));
@@ -730,21 +758,7 @@ function renderGoals(focus) {
   $('tabs').replaceChildren(...[
     el('button', { class: 'pill' + (cur === 'all' ? ' active' : ''), onclick: () => { filter = 'all'; render(); } }, 'すべて'),
     ...state.genres.map(g => el('button', { class: 'pill' + (cur === g.id ? ' active' : ''), style: gstyle(g), onclick: () => { filter = g.id; render(); } }, el('span', { class: 'dot' }), g.name)),
-    doneGoals.length ? el('button', { class: 'pill' + (cur === 'done' ? ' active' : ''), onclick: () => { filter = 'done'; render(); } }, `メモリー ${doneGoals.length}`) : null,
   ].filter(Boolean));
-
-  // メモリー: 達成した目標のアルバム
-  if (cur === 'done') {
-    const T = today(), n = k => doneGoals.filter(g => (g.doneAt || '').slice(0, k) === T.slice(0, k)).length;
-    $('gSummary').replaceChildren(summaryCard('達成した目標', doneGoals.length + '件', null, 100,
-      [['今月', n(7) + '件'], ['今年', n(4) + '件'], ['ジャンル', new Set(doneGoals.map(g => g.genreId)).size + '種']]));
-    $('list').replaceChildren(el('div', { class: 'mems' }, doneGoals.map(goal => {
-      const genre = genreOf(goal), ph = photos['goal:' + goal.id] || photos['genre:' + genre.id];
-      return el('button', { class: 'mem', style: gstyle(genre) + (ph ? `;background-image:linear-gradient(transparent 30%,rgba(0,0,0,.72)),url(${ph})` : ''), onclick: () => openDetail(goal.id) },
-        el('span', {}, `${genre.name}・${fmtDate(goal.doneAt)}`), el('b', {}, goal.title));
-    })));
-    return;
-  }
 
   const shown = state.genres.filter(g => cur === 'all' || g.id === cur);
   if (!shown.length) { $('list').replaceChildren(el('div', { class: 'hint' }, 'ジャンルがありません。「設定」から追加してください。')); return; }
@@ -827,6 +841,7 @@ function renderDetail() {
       el('button', { onclick: () => openGoalSheet(goal) }, '名前・期限を編集')),
     el('div', { class: 'gactions' },
       el('button', { onclick: () => showPoster({ goalId: goal.id }) }, goal.done ? '記念カードを作る' : '待ち受け画像を作る'),
+      el('button', { onclick: () => openMemSheet(null, goal.id) }, 'メモリーを残す'),
       el('button', { onclick: () => pickPhoto('goal:' + goal.id) }, gph ? '写真を変える' : '写真を選ぶ'),
       gph ? el('button', { onclick: () => photoSet('goal:' + goal.id, null) }, '写真を外す') : null),
     el('div', { class: 'panel' }, el('h2', {}, 'Todo'), itemList(goal, genre, 'todos', null, 'Todoを追加')),
@@ -838,6 +853,92 @@ function renderDetail() {
     el('div', { class: 'panel' }, el('h2', {}, 'メモ'), note),
     logs.length ? el('div', { class: 'panel' }, el('h2', {}, '記録'), logs.map(([d, t]) => { const [, mo, da] = d.split('-'); return el('div', { class: 'log' }, el('time', {}, `${+mo}/${+da}`), el('span', {}, t)); })) : null));
 }
+
+// ---- メモリー ----
+const bgcss = ph => ph ? `;background-image:linear-gradient(transparent 30%,rgba(0,0,0,.72)),url(${ph})` : '';
+// 自分で残したメモリーと、達成した目標を、新しい順に並べる
+function memItems() {
+  const out = state.memories.map(m => ({ date: m.date || '', mem: m }));
+  for (const g of state.goals) if (g.done && genreOf(g)) out.push({ date: g.doneAt || '', goal: g });
+  return out.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+}
+function memTile(it) {
+  if (it.goal) {
+    const goal = it.goal, genre = genreOf(goal);
+    return el('button', { class: 'mem', style: gstyle(genre) + bgcss(photos['goal:' + goal.id] || photos['genre:' + genre.id]), onclick: () => openDetail(goal.id) },
+      el('span', { class: 'badge' }, '達成'), el('span', {}, `${genre.name}・${fmtDate(goal.doneAt)}`), el('b', {}, goal.title));
+  }
+  const m = it.mem, goal = state.goals.find(g => g.id === m.goalId), genre = goal && genreOf(goal);
+  return el('button', { class: 'mem', style: gstyle(genre) + bgcss(photos['mem:' + m.id]), onclick: () => viewMem(m) },
+    el('span', {}, fmtDate(m.date) + (goal ? '・' + goal.title : '')), el('b', {}, m.title));
+}
+function renderMem() {
+  const items = memItems(), weekAgo = addDays(-6);
+  const recent = allItems().filter(e => e.it.done && e.it.doneAt >= weekAgo).map(e => [e.it.doneAt, e.it.title, e.goal ? e.goal.title : 'メモ']);
+  for (const [h, from] of [...state.goals.flatMap(g => g.habits.map(h => [h, g.title])), ...state.habits.map(h => [h, 'くり返し'])])
+    for (const d of h.log) if (d >= weekAgo) recent.push([d, h.title, from]);
+  recent.sort((a, b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0);
+  const out = [
+    summaryCard('メモリー', items.length + '件', null, null,
+      [['達成', items.filter(i => i.goal).length + '件'], ['ひとこと', state.memories.length + '件'], ['7日間の完了', recent.length + '件']]),
+    el('button', { class: 'primary wide', onclick: () => openMemSheet() }, '＋ メモリーを残す'),
+  ];
+  if (!items.length) out.push(el('div', { class: 'hint', style: 'margin-top:14px' }, 'できたことや、うれしかったことを、写真とひとことで残せます。目標を達成すると、ここに自動で並びます。'));
+  let month = '';
+  for (const it of items) {
+    const m = it.date.slice(0, 7);
+    if (m !== month) { month = m; const [y, mo] = m.split('-'); out.push(sec(m ? `${y}年${+mo}月` : '日付なし', items.filter(i => i.date.slice(0, 7) === m).length), el('div', { class: 'mems' })); }
+    out[out.length - 1].append(memTile(it));
+  }
+  if (recent.length) out.push(el('div', { class: 'panel', style: 'margin-top:22px' }, el('h2', {}, 'この7日間でできたこと'),
+    recent.slice(0, 20).map(([d, title, from]) => { const [, mo, da] = d.split('-'); return el('div', { class: 'log' }, el('time', {}, `${+mo}/${+da}`), el('span', {}, title, el('small', {}, from))); })));
+  $('vMem').replaceChildren(...out);
+}
+function viewMem(m) {
+  const goal = state.goals.find(g => g.id === m.goalId), ph = photos['mem:' + m.id];
+  openSheet(m.title,
+    ph ? el('img', { class: 'mview', src: ph, alt: m.title }) : null,
+    el('div', { class: 'meta' }, fmtDate(m.date) + (goal ? '・' + goal.title : '')),
+    m.note ? el('p', { class: 'mnote' }, m.note) : null,
+    el('button', { class: 'primary wide', onclick: () => { closeSheet(); showPoster({ memId: m.id }); } }, '画像にして保存・共有'),
+    el('div', { class: 'row' }, el('button', { class: 'text', onclick: () => openMemSheet(m) }, '編集'), el('span', { style: 'flex:1' }),
+      el('button', { class: 'text danger', onclick: () => { closeSheet(); update(() => state.memories = state.memories.filter(x => x !== m), `「${m.title}」を削除しました`); } }, '削除')));
+}
+function openMemSheet(mem, goalId) {
+  let blob = null;
+  const title = el('input', { type: 'text', value: mem ? mem.title : '', placeholder: 'ひとこと（例: 初めて5km走れた）' });
+  const date = el('input', { type: 'date', value: mem ? mem.date : today() });
+  const note = el('textarea', { value: mem ? mem.note || '' : '', placeholder: 'くわしく書きたいとき（なくてもOK）' });
+  const goalSel = el('select', {}, el('option', { value: '', textContent: 'つなげない' }),
+    state.goals.filter(genreOf).map(g => el('option', { value: g.id, textContent: `${genreOf(g).name} / ${g.title}` })));
+  goalSel.value = mem ? mem.goalId || '' : goalId || '';
+  const cur = mem && photos['mem:' + mem.id];
+  const prev = el('img', Object.assign({ class: 'thumb', alt: '', hidden: !cur }, cur ? { src: cur } : {}));
+  const pick = el('button', { onclick: () => pickPhoto(null, b => { blob = b; prev.src = URL.createObjectURL(b); prev.hidden = false; pick.textContent = '写真を変える'; }) }, cur ? '写真を変える' : '写真を選ぶ');
+  const saveIt = () => {
+    const t = title.value.trim(); if (!t) { title.focus(); return; }
+    closeSheet();
+    const m = mem || { id: uid() };
+    update(() => { Object.assign(m, { title: t, date: date.value || today(), note: note.value.trim(), goalId: goalSel.value }); if (!mem) state.memories.push(m); });
+    if (blob) photoSet('mem:' + m.id, blob);
+    if (view !== 'mem' && !mem) toast('メモリーに残しました', '見る', () => { view = 'mem'; persistView(); if (location.hash) history.replaceState(null, '', location.pathname + location.search); render(); window.scrollTo(0, 0); });
+  };
+  openSheet(mem ? 'メモリーを編集' : 'メモリーを残す', prev, pick, field('ひとこと', title), field('日付', date), field('メモ', note), field('目標とつなげる', goalSel),
+    el('button', { class: 'primary wide', onclick: saveIt }, '保存'));
+}
+
+// ---- 例から目標を作る ----
+function useTemplate([gname, title, todos, habits]) {
+  const genre = state.genres.find(g => g.name === gname) || state.genres[0];
+  if (!genre) { toast('先に「設定」でジャンルを追加してください'); return; }
+  const id = uid();
+  closeSheet();
+  update(() => state.goals.push({ id, genreId: genre.id, title, due: '', done: false, created: today(), milestones: [],
+    todos: todos.map(s => ({ id: uid(), title: s, done: false })), habits: habits.map(s => ({ id: uid(), title: s, days: null, log: [] })) }));
+  openDetail(id);
+  toast('例から目標を作りました。名前やTodoは自由に変えられます');
+}
+function templateChips() { return el('div', { class: 'tabs', style: 'margin:0' }, TEMPLATES.map(tp => el('button', { class: 'pill', onclick: () => useTemplate(tp) }, tp[1]))); }
 
 // ---- シート ----
 function openSheet(title, ...body) {
@@ -865,7 +966,8 @@ function openGoalSheet(goal, genreId) {
   openSheet(goal ? '目標を編集' : '目標を追加',
     field('ジャンル', sel), field('目標', title), field('期限（なくてもOK）', due),
     el('button', { class: 'primary wide', onclick: saveIt }, goal ? '保存' : '追加'),
-    goal ? el('button', { class: 'text danger', onclick: () => { closeSheet(); update(() => state.goals = state.goals.filter(g => g !== goal), `「${goal.title}」を削除しました`); } }, 'この目標を削除') : null);
+    goal ? el('button', { class: 'text danger', onclick: () => { closeSheet(); update(() => state.goals = state.goals.filter(g => g !== goal), `「${goal.title}」を削除しました`); } }, 'この目標を削除')
+         : el('div', { class: 'stack' }, el('div', { class: 'meta' }, 'または、例から作る'), templateChips()));
   title.focus();
 }
 
@@ -956,7 +1058,18 @@ function renderSettings() {
       el('div', { class: 'switch' }, el('span', {}, '達成済みの目標も表示する'), check(s.showDone, () => update(() => s.showDone = !s.showDone), '達成済みの目標も表示する'))),
     el('div', { class: 'panel' }, el('h2', {}, 'データ'),
       el('div', { class: 'meta', style: 'margin-bottom:10px' }, 'データはこの端末のブラウザにだけ保存されます。機種変更や別の端末に移すときは、書き出したファイルを読み込んでください。写真は書き出しファイルに含まれません。'),
-      el('div', { class: 'row', style: 'flex-wrap:wrap' }, el('button', { onclick: exportData }, 'ファイルに書き出す'), el('button', { onclick: () => $('importFile').click() }, 'ファイルから読み込む'))));
+      el('div', { class: 'row', style: 'flex-wrap:wrap' }, el('button', { onclick: exportData }, 'ファイルに書き出す'), el('button', { onclick: () => $('importFile').click() }, 'ファイルから読み込む'))),
+    el('div', { class: 'panel' }, el('h2', {}, 'アプリ'),
+      el('div', { class: 'meta', style: 'margin-bottom:10px' }, `バージョン ${APP_VERSION}。画面が古いままのときは、下のボタンを押してください。目標のデータは消えません。`),
+      el('button', { onclick: refreshApp }, '最新版に更新する')));
+}
+// 古い画面が残っているときのために、保存済みの画面を捨てて読み込み直す（データは消えない）
+async function refreshApp() {
+  try {
+    if (navigator.serviceWorker) await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r => r.unregister()));
+    if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+  } catch (e) {}
+  location.reload();
 }
 function exportData() {
   const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })), download: `goals-${today()}.json` });
@@ -992,10 +1105,10 @@ function render() {
   document.title = focus ? `${focus.name} | ジャンル別 目標管理` : 'ジャンル別 目標管理';
   const d = new Date();
   $('dateLabel').textContent = `${d.getMonth() + 1}月${d.getDate()}日(${'日月火水木金土'[d.getDay()]})`;
-  $('vToday').hidden = v !== 'today'; $('vGoals').hidden = v !== 'goals'; $('vDetail').hidden = v !== 'detail'; $('vSettings').hidden = v !== 'settings';
+  $('vToday').hidden = v !== 'today'; $('vGoals').hidden = v !== 'goals'; $('vDetail').hidden = v !== 'detail'; $('vMem').hidden = v !== 'mem'; $('vSettings').hidden = v !== 'settings';
   $('fab').hidden = v !== 'goals';
   for (const b of $('nav').children) b.classList.toggle('active', b.dataset.view === v);
-  if (v === 'today') renderToday(); else if (v === 'goals') renderGoals(focus); else if (v === 'detail') renderDetail(); else renderSettings();
+  if (v === 'today') renderToday(); else if (v === 'goals') renderGoals(focus); else if (v === 'detail') renderDetail(); else if (v === 'mem') renderMem(); else renderSettings();
   if (refocus) { document.querySelector(`input[data-key="${refocus}"]`)?.focus(); refocus = null; }
 }
 for (const b of $('nav').children) b.onclick = () => {
@@ -1007,6 +1120,11 @@ $('fab').onclick = () => openGoalSheet(null, focusGenre()?.id);
 // 日付が変わったあとに戻ってきたとき、表示を更新する
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('sheetBack').hidden && !document.activeElement?.matches('input,select')) render(); });
 
+// iPhone でキーボードが出たとき、入力シートが隠れないよう、見えている範囲に合わせる
+if (window.visualViewport) {
+  const fitVV = () => { const s = $('sheetBack').style; s.top = visualViewport.offsetTop + 'px'; s.bottom = 'auto'; s.height = visualViewport.height + 'px'; };
+  visualViewport.addEventListener('resize', fitVV); visualViewport.addEventListener('scroll', fitVV); fitVV();
+}
 syncRoute();
 render();
 photosLoad().then(() => { if (Object.keys(photos).length) render(); });
