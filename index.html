@@ -137,6 +137,8 @@
   .wd { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 11px; font-weight: 700; color: var(--muted); background: none; border: 2px solid color-mix(in srgb, var(--gc) 45%, var(--line)); }
   .wd.on { background: linear-gradient(135deg, var(--gc), var(--gc2)); border-color: transparent; color: #fff; }
   .wd.skip { border-style: dotted; opacity: .55; }
+  .miss { font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 12px; color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); border: none; }
+  .loglist { display: flex; flex-wrap: wrap; gap: 6px; }
   .rest { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px dotted var(--line); }
   .log { display: flex; gap: 12px; padding: 3px 0; font-size: 13px; }
   .log time { color: var(--muted); flex: none; width: 44px; font-variant-numeric: tabular-nums; }
@@ -175,7 +177,7 @@
   body.lock { overflow: hidden; }
   .errs { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; background: var(--field); border-radius: 12px; padding: 10px; margin: 8px 0; user-select: text; -webkit-user-select: text; }
   .stack { display: flex; flex-direction: column; gap: 10px; }
-  .stack label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .stack label, .stack .flabel { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
   .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 12px; background: var(--text); color: var(--bg); border-radius: 14px; padding: 10px 10px 10px 16px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
   .toast button { background: none; color: inherit; text-decoration: underline; white-space: nowrap; padding: 4px 8px; }
 
@@ -430,6 +432,14 @@ function habitStreak(h) {
 function toggleHabit(h) {
   update(() => { const T = today(), i = h.log.indexOf(T); if (i >= 0) h.log.splice(i, 1); else { h.log.push(T); if (h.log.length > 400) h.log.shift(); } });
 }
+const dayLabel = s => { const d = new Date(s + 'T00:00:00'); return `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`; };
+function addLog(h, s) { h.log = h.log || []; if (!h.log.includes(s)) { h.log.push(s); h.log.sort(); } if (h.created && h.created > s) h.created = s; }
+function missedDays(h, T) {
+  const out = [];
+  for (let i = 1; i <= 7; i++) { const d = dateAt(-i), s = ymd(d);
+    if (habitDue(h, d) && !h.log.includes(s) && (h.created ? h.created <= s : h.log.some(x => x < s))) out.push(s); }
+  return out;
+}
 function listOf(e) { return e.kind === 'inbox' ? state.inbox : e.kind === 'habits' ? (e.goal ? e.goal.habits : state.habits) : e.goal[e.kind]; }
 function toggleItem(e) {
   if (e.kind === 'habits') return toggleHabit(e.it);
@@ -469,7 +479,7 @@ function summaryCard(label, big, small, pct, tiles, style, extra) {
 function toast(msg, label, fn) {
   const t = $('toast');
   clearTimeout(toast.timer);
-  t.replaceChildren(el('span', {}, msg), label ? el('button', { onclick: () => { t.hidden = true; fn(); } }, label) : null);
+  t.replaceChildren(...[el('span', {}, msg), label ? el('button', { onclick: () => { t.hidden = true; fn(); } }, label) : null].filter(Boolean));
   t.hidden = false;
   toast.timer = setTimeout(() => { t.hidden = true; }, 6000);
 }
@@ -661,9 +671,8 @@ function renderToday() {
   const nearGoals = sortGoals(active.filter(g => g.due && g.due <= W));
   const habits = allHabits().filter(e => habitDue(e.it));
   const hDone = habits.filter(e => habitDone(e.it)).length;
-  // きのうの入れ忘れ: きのうが対象日で、記録がないくり返し（きのう以前からあるものだけ）
-  const yd = dateAt(-1), Y = ymd(yd);
-  const missed = allHabits().filter(e => habitDue(e.it, yd) && !e.it.log.includes(Y) && (e.it.created ? e.it.created <= Y : e.it.log.some(d => d < T)));
+  // 入れ忘れ: この7日（きのう〜7日前）で対象日なのに記録がない日（その日より前からあるくり返しだけ）
+  const missed = allHabits().map(e => ({ ...e, days: missedDays(e.it, T) })).filter(e => e.days.length);
 
   // 次の一手: 進行中の各目標から、まだ今日に入っていない最初の未完了項目
   const picked = new Set([...overdue, ...todo, ...soon].map(e => e.it));
@@ -706,10 +715,11 @@ function renderToday() {
   if (todo.length) out.push(sec('今日やる', todo.length), ...todo.map(taskRow));
   else if ((state.goals.length || state.inbox.length) && !habits.length) out.push(sec('今日やる'), el('div', { class: 'hint' }, doneToday.length ? '今日の分はすべて完了しました。' : '下の「次の一手」の☆を押すか、上の入力欄から追加してください。'));
   if (habits.length) out.push(sec('くり返し', habits.length), ...habits.map(habitRow));
-  if (missed.length) out.push(sec('きのうの入れ忘れ', missed.length), ...missed.map(e => el('div', { class: 'task', style: gstyle(e.genre) },
-    check(false, () => update(() => { e.it.log.push(Y); e.it.log.sort(); }), 'きのうの分を完了にする'),
-    el('button', { class: 'task-main', onclick: () => openItemSheet(e) }, el('div', { class: 't-title' }, e.it.title),
-      el('div', { class: 'tags' }, tag('きのう', 'var(--warn)'), e.goal ? tag(e.goal.title, e.genre.color) : null)))));
+  if (missed.length) out.push(sec('入れ忘れ（この7日）', missed.length), ...missed.map(e => el('div', { class: 'task', style: gstyle(e.genre) },
+    el('div', { class: 'task-main' },
+      el('button', { class: 'task-main', style: 'display:block;width:100%', onclick: () => openItemSheet(e) }, el('div', { class: 't-title' }, e.it.title), e.goal ? el('div', { class: 'tags' }, tag(e.goal.title, e.genre.color)) : null),
+      el('div', { class: 'tags', style: 'margin-top:6px' }, e.days.map(s => el('button', { class: 'miss', title: `${dayLabel(s)} の分を完了にする`, onclick: () => update(() => addLog(e.it, s)) }, '＋' + dayLabel(s))))))),
+    el('div', { class: 'meta', style: 'margin:4px 4px 0' }, 'もっと前の日は、くり返しTodoをタップして日付から記録できます。'));
   if (!todo.length && next.length) out.push(el('button', { class: 'primary wide', style: 'margin-top:14px', onclick: () => update(() => next.slice(0, 3).forEach(e => e.it.focus = true)) }, `次の一手 ${Math.min(3, next.length)}件を今日に入れる`));
   if (next.length) out.push(sec('次の一手', null), ...next.slice(0, 5).map(taskRow));
   if (blank.length) out.push(sec('最初の一歩が決まっていない目標', blank.length),
@@ -894,7 +904,7 @@ function renderDetail() {
       gph ? el('button', { onclick: () => photoSet('goal:' + goal.id, null) }, '写真を外す') : null),
     el('div', { class: 'panel' }, el('h2', {}, 'Todo'), itemList(goal, genre, 'todos', null, 'Todoを追加')),
     el('div', { class: 'panel' }, el('h2', {}, 'くり返し'),
-      el('div', { class: 'meta', style: 'margin-bottom:8px' }, goal.habits.length ? '曜日のまるを押すと、過去の日の記録を入れられます。' : 'チェックしても次の日にまた出てくるTodoです。追加後にタップすると、曜日を選べます。'),
+      el('div', { class: 'meta', style: 'margin-bottom:8px' }, goal.habits.length ? '曜日のまるで直近7日、項目をタップすると何日前でも記録を入れられます。' : 'チェックしても次の日にまた出てくるTodoです。追加後にタップすると、曜日を選べます。'),
       goal.habits.map(it => habitItem({ it, goal, genre, kind: 'habits' })),
       el('div', { class: 'row add' }, hInput, el('button', Object.assign({ onclick: addHabit }, keepFocus), '追加'))),
     el('div', { class: 'panel' }, el('h2', {}, '細かな目標'), itemList(goal, genre, 'milestones', null, '細かな目標を追加（例: 単語帳1冊終える）')),
@@ -1011,7 +1021,7 @@ function openGoalSheet(goal, genreId) {
   sel.value = goal ? goal.genreId : (genreId || (filter !== 'all' ? filter : state.genres[0]?.id) || '');
   const title = el('input', { type: 'text', value: goal ? goal.title : '', placeholder: '目標（例: TOEIC 800点）' });
   const due = el('input', { type: 'date', value: goal?.due || '' });
-  const created = el('input', { type: 'date', value: goal?.created || '', max: today() });
+  const created = el('input', { type: 'date', value: goal ? goal.created || '' : today(), max: today() });
   const doneAt = el('input', { type: 'date', value: goal?.done ? goal.doneAt || today() : '', max: today() });
   const saveIt = () => {
     const t = title.value.trim(); if (!t || !sel.value) { title.focus(); return; }
@@ -1019,12 +1029,14 @@ function openGoalSheet(goal, genreId) {
     if (goal) update(() => { goal.title = t; goal.genreId = sel.value; goal.due = due.value;
       if (created.value) goal.created = created.value; else delete goal.created;
       if (doneAt.value) { goal.done = true; goal.doneAt = doneAt.value; } else { goal.done = false; delete goal.doneAt; } });
-    else { const id = uid(); update(() => state.goals.push({ id, genreId: sel.value, title: t, due: due.value, done: false, created: today(), milestones: [], todos: [], habits: [] })); if (!focusGenre()) openDetail(id, FINE ? 'todos' : null); }
+    else { const id = uid(), g = { id, genreId: sel.value, title: t, due: due.value, done: false, created: created.value || today(), milestones: [], todos: [], habits: [] };
+      if (doneAt.value) { g.done = true; g.doneAt = doneAt.value; }
+      update(() => state.goals.push(g)); if (!g.done && !focusGenre()) openDetail(id, FINE ? 'todos' : null); }
   };
   onEnter(title, saveIt);
   openSheet(goal ? '目標を編集' : '目標を追加',
     field('ジャンル', sel), field('目標', title), field('期限（なくてもOK）', due),
-    goal ? field('始めた日', created) : null, goal ? field('達成した日（過去の日付も入れられます。空なら未達成）', doneAt) : null,
+    field('始めた日（過去の日付も入れられます）', created), field(goal ? '達成した日（過去の日付も入れられます。空なら未達成）' : 'もう達成した目標なら、達成した日（空なら未達成）', doneAt),
     el('button', { class: 'primary wide', onclick: saveIt }, goal ? '保存' : '追加'),
     goal ? el('button', { class: 'text danger', onclick: () => { closeSheet(); update(() => state.goals = state.goals.filter(g => g !== goal), `「${goal.title}」を削除しました`); } }, 'この目標を削除')
          : el('div', { class: 'stack' }, el('div', { class: 'meta' }, 'または、例から作る'), templateChips()));
@@ -1040,6 +1052,15 @@ function openItemSheet(e) {
   const focus = check(it.focus, () => {}, '今日やる');
   const doneDate = el('input', { type: 'date', value: it.done ? it.doneAt || today() : '', max: today() });
   const doneField = field('完了した日（過去の日付も入れられます。空なら未完了）', doneDate);
+  // くり返し: 何日前でも記録を足したり外したりできる
+  const logDate = el('input', { type: 'date', value: addDays(-1), max: today() });
+  const logBox = el('div', { class: 'loglist' });
+  const drawLogs = () => logBox.replaceChildren(...(it.log || []).slice().reverse().slice(0, 30).map(s => el('button', { class: 'miss', style: 'color:var(--text)', title: `${dayLabel(s)} の記録を外す`,
+    onclick: () => { update(() => it.log.splice(it.log.indexOf(s), 1)); drawLogs(); } }, dayLabel(s) + ' ×')));
+  const logField = kind === 'habits' ? el('div', { class: 'flabel' }, '過去の日を記録（何日前でもOK）',
+    el('div', { class: 'row' }, logDate, el('button', { style: 'flex:none;white-space:nowrap', onclick: () => { const s = logDate.value; if (!s || s > today()) return; update(() => addLog(it, s)); toast(`${dayLabel(s)} を記録しました`); drawLogs(); } }, '記録')),
+    logBox) : null;
+  if (logField) drawLogs();
   const applyDone = () => { if (doneDate.value) { it.done = true; it.doneAt = doneDate.value; } else { it.done = false; delete it.doneAt; } };
   const move = el('select', {}, el('option', { value: '', textContent: '目標なし' }),
     state.goals.filter(g => !g.done && genreOf(g)).map(g => el('option', { value: g.id, textContent: `${genreOf(g).name} / ${g.title}` })));
@@ -1049,8 +1070,9 @@ function openItemSheet(e) {
   const drawRep = () => {
     repBox.replaceChildren(
       el('div', { class: 'days' }, [['none', 'しない'], ['daily', '毎日'], ['days', '曜日を選ぶ']].map(([v, l]) => el('button', { class: 'pill' + (rep === v ? ' active' : ''), onclick: () => { rep = v; drawRep(); } }, l))),
-      rep === 'days' ? el('div', { class: 'days' }, [...WD].map((c, i) => el('button', { class: 'pill' + (days.has(i) ? ' active' : ''), ariaPressed: String(days.has(i)), onclick: () => { days.has(i) ? days.delete(i) : days.add(i); drawRep(); } }, c))) : null);
+      rep === 'days' ? el('div', { class: 'days' }, [...WD].map((c, i) => el('button', { class: 'pill' + (days.has(i) ? ' active' : ''), ariaPressed: String(days.has(i)), onclick: () => { days.has(i) ? days.delete(i) : days.add(i); drawRep(); } }, c))) : '');
     dueField.hidden = doneField.hidden = rep !== 'none';
+    if (logField) logField.hidden = rep === 'none';
     focusRow.hidden = rep !== 'none' || !goal;
   };
   drawRep();
@@ -1078,7 +1100,7 @@ function openItemSheet(e) {
   openSheet(kind === 'milestones' ? '細かな目標を編集' : kind === 'habits' ? 'くり返しTodoを編集' : kind === 'inbox' ? 'メモを編集' : 'Todoを編集',
     field('内容', title),
     kind === 'milestones' ? null : el('label', {}, 'くり返し', repBox),
-    dueField, focusRow, doneField,
+    dueField, focusRow, doneField, logField,
     goal ? null : field('目標に入れる', move),
     el('button', { class: 'primary wide', onclick: saveIt }, '保存'),
     el('div', { class: 'row' },
